@@ -1,5 +1,38 @@
 # Changelog
 
+## [v1.3.0](https://github.com/rhaiscript/rhai_rustler/tree/v1.3.0) (2026-12-25)
+
+[Full Changelog](https://github.com/rhaiscript/rhai_rustler/compare/v1.2.0...v1.3.0)
+
+**Upgrade notes:**
+
+- Dylib modules must be rebuilt with `rhai` 1.27.0 and `rhai-dylib` 0.11.0, and need `rhai` as a direct dependency.
+- Building from source requires Rust 1.91 or later.
+
+**Merged pull requests:**
+
+- fix: repair CI and dylib modules after dependency bumps [\#314](https://github.com/rhaiscript/rhai_rustler/pull/314) ([fabriziosestito](https://github.com/fabriziosestito))
+- build\(deps-dev\): bump credo from 1.7.12 to 1.7.19 [\#302](https://github.com/rhaiscript/rhai_rustler/pull/302) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rhai from 1.21.0 to 1.27.0 in /native/rhai\_rustler [\#305](https://github.com/rhaiscript/rhai_rustler/pull/305) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rustler from 0.36.2 to 0.38.0 [\#295](https://github.com/rhaiscript/rhai_rustler/pull/295) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rustler from 0.36.1 to 0.39.0 in /native/test\_dylib\_module [\#311](https://github.com/rhaiscript/rhai_rustler/pull/311) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump thiserror from 2.0.12 to 2.0.21 in /native/rhai\_rustler [\#297](https://github.com/rhaiscript/rhai_rustler/pull/297) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump actions/upload-artifact from 4 to 6 [\#313](https://github.com/rhaiscript/rhai_rustler/pull/313) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump actions/cache from 4 to 5 [\#312](https://github.com/rhaiscript/rhai_rustler/pull/312) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump softprops/action-gh-release from 2.2.2 to 2.5.0 [\#308](https://github.com/rhaiscript/rhai_rustler/pull/308) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump actions/checkout from 4 to 6 [\#307](https://github.com/rhaiscript/rhai_rustler/pull/307) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rhai-dylib from 0.6.0 to 0.8.0 in /native/test\_dylib\_module [\#309](https://github.com/rhaiscript/rhai_rustler/pull/309) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rustler from 0.36.1 to 0.37.2 in /native/rhai\_rustler [\#310](https://github.com/rhaiscript/rhai_rustler/pull/310) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rhai-dylib from 0.5.0 to 0.6.0 in /native/rhai\_rustler [\#267](https://github.com/rhaiscript/rhai_rustler/pull/267) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): bump ex\_doc from 0.38.1 to 0.39.1 [\#303](https://github.com/rhaiscript/rhai_rustler/pull/303) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): bump dialyxir from 1.4.5 to 1.4.6 [\#285](https://github.com/rhaiscript/rhai_rustler/pull/285) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rustler\_precompiled from 0.8.2 to 0.8.3 [\#283](https://github.com/rhaiscript/rhai_rustler/pull/283) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump thiserror from 2.0.11 to 2.0.12 in /native/rhai\_rustler [\#268](https://github.com/rhaiscript/rhai_rustler/pull/268) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): bump credo from 1.7.11 to 1.7.12 [\#271](https://github.com/rhaiscript/rhai_rustler/pull/271) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump softprops/action-gh-release from 2.2.1 to 2.2.2 [\#272](https://github.com/rhaiscript/rhai_rustler/pull/272) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): bump ex\_doc from 0.37.2 to 0.38.1 [\#273](https://github.com/rhaiscript/rhai_rustler/pull/273) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): bump stream\_data from 1.1.3 to 1.2.0 [\#270](https://github.com/rhaiscript/rhai_rustler/pull/270) ([dependabot[bot]](https://github.com/apps/dependabot))
+
 ## [v1.2.0](https://github.com/rhaiscript/rhai_rustler/tree/v1.2.0) (2025-02-25)
 
 [Full Changelog](https://github.com/rhaiscript/rhai_rustler/compare/v1.1.1...v1.2.0)
