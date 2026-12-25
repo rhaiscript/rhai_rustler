@@ -24,7 +24,7 @@ jobs:
           - { target: x86_64-apple-darwin, os: macos-latest }
           - { target: x86_64-unknown-linux-gnu, os: ubuntu-22.04 }
           - { target: x86_64-unknown-linux-musl, os: ubuntu-22.04, use-cross: true }
-          - { target: x86_64-pc-windows-gnu, os: ubuntu-22.04, use-cross: true }
+          - { target: x86_64-pc-windows-gnu, os: ubuntu-22.04 }
           - { target: x86_64-pc-windows-msvc, os: windows-2022 }
 
     steps:
@@ -42,6 +42,11 @@ jobs:
         with:
           toolchain: stable
           target: ${{ matrix.job.target }}
+
+      # The MinGW in the cross images is too old: it lacks libsynchronization, which Rust's std needs.
+      - name: Install MinGW
+        if: matrix.job.target == 'x86_64-pc-windows-gnu'
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
 
       - name: Build the project
         id: build-crate
