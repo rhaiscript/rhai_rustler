@@ -10,7 +10,7 @@ path = "src/lib.rs"
 crate-type = ["cdylib"]
 
 [dependencies]
-rhai = { version = "=1.21.0", features = ["sync"] }
+rhai = { version = "=1.27.0", features = ["sync"] }
 rhai-dylib = { version = "0.6.0", features = ["sync"] }
 thiserror = "2.0.12"
 rustler = "0.37.2"
