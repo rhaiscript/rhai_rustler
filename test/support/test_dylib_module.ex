@@ -15,7 +15,7 @@ defmodule Rhai.TestDylibModule do
     # This is a workaround since Rustler creates a .so file on macOS,
     # but the dylib module resolver expects a .dylib file.
     def __after_compile__(_, _) do
-      path = File.cwd!() <> "/priv/native/libtest_dylib_module"
+      path = File.cwd!() <> "/priv/native/test_dylib_module"
 
       File.ln_s(path <> ".so", path <> ".dylib")
     end
