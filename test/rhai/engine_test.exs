@@ -32,7 +32,7 @@ defmodule Rhai.EngineTest do
                Engine.new_raw()
                |> Engine.set_module_resolvers([:dylib])
                |> Engine.eval("""
-               import "#{File.cwd!()}/priv/native/libtest_dylib_module" as plugin;
+               import "#{File.cwd!()}/priv/native/test_dylib_module" as plugin;
 
                let result = [];
 
@@ -52,7 +52,7 @@ defmodule Rhai.EngineTest do
       assert {:ok, engine} =
                Engine.register_global_module(
                  engine,
-                 "#{File.cwd!()}/priv/native/libtest_dylib_module"
+                 "#{File.cwd!()}/priv/native/test_dylib_module"
                )
 
       assert {:ok, [6, "inner", "value"]} =
@@ -78,9 +78,7 @@ defmodule Rhai.EngineTest do
     test "should register a module into the global namespace" do
       assert {:ok, 6} =
                Engine.new()
-               |> Engine.register_global_module!(
-                 File.cwd!() <> "/priv/native/libtest_dylib_module"
-               )
+               |> Engine.register_global_module!(File.cwd!() <> "/priv/native/test_dylib_module")
                |> Engine.eval("triple_add(1, 2, 3);")
     end
 
@@ -101,7 +99,7 @@ defmodule Rhai.EngineTest do
                Engine.register_static_module(
                  engine,
                  "plugin",
-                 "#{File.cwd!()}/priv/native/libtest_dylib_module"
+                 "#{File.cwd!()}/priv/native/test_dylib_module"
                )
 
       assert {:ok, [6, "inner", "value"]} =
@@ -130,7 +128,7 @@ defmodule Rhai.EngineTest do
                Engine.new()
                |> Engine.register_static_module!(
                  "plugin",
-                 "#{File.cwd!()}/priv/native/libtest_dylib_module"
+                 "#{File.cwd!()}/priv/native/test_dylib_module"
                )
                |> Engine.eval("plugin::get_property(\#{ property: \"value\" });")
     end
@@ -150,7 +148,7 @@ defmodule Rhai.EngineTest do
                Engine.new()
                |> Engine.register_static_module!(
                  "plugin",
-                 "#{File.cwd!()}/priv/native/libtest_dylib_module"
+                 "#{File.cwd!()}/priv/native/test_dylib_module"
                )
                |> Engine.register_custom_operator("#", 160)
 
@@ -171,7 +169,7 @@ defmodule Rhai.EngineTest do
                Engine.new()
                |> Engine.register_static_module!(
                  "plugin",
-                 "#{File.cwd!()}/priv/native/libtest_dylib_module"
+                 "#{File.cwd!()}/priv/native/test_dylib_module"
                )
                |> Engine.register_custom_operator!("#", 160)
                |> Engine.eval("1 # 2")
@@ -289,7 +287,7 @@ defmodule Rhai.EngineTest do
                engine
                |> Engine.set_module_resolvers([:dylib])
                |> Engine.compile_into_self_contained(scope, """
-               import "#{File.cwd!()}/priv/native/libtest_dylib_module" as plugin;
+               import "#{File.cwd!()}/priv/native/test_dylib_module" as plugin;
 
                let result = [];
 
