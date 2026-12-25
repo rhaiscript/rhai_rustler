@@ -50,6 +50,11 @@ jobs:
         if: steps.cache-deps.outputs.cache-hit != 'true'
         run: mix do deps.get --only test, deps.compile
 
+      # The NIFs are built into priv/native, which is not cached. Drop the cached project build,
+      # otherwise Mix considers them up to date and does not rebuild them.
+      - name: Remove the cached project build
+        run: rm -rf _build/test/lib/rhai_rustler
+
       - name: Check formatting
         run: mix format --check-formatted
         if: ${{matrix.lint}}
