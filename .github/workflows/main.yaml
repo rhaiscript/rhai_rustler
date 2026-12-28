@@ -77,3 +77,15 @@ jobs:
 
       - name: Run tests
         run: mix test --trace
+
+  # Required by the branch protection of main, so that it does not depend on the matrix job names.
+  ci_passed:
+    name: CI passed
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the test result
+        run: test "$RESULT" = "success"
+        env:
+          RESULT: ${{ needs.test.result }}

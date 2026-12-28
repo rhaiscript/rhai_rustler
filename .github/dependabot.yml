@@ -3,16 +3,33 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+        # Only runs when a tag is pushed, so CI cannot test it. Keep it in its own PR for manual review.
+        exclude-patterns: ["softprops/action-gh-release"]
   - package-ecosystem: "mix"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      mix:
+        patterns: ["*"]
+  # Both crates must be bumped together: values cross the dylib boundary, so mismatched
+  # versions of rhai and rhai-dylib crash the VM.
   - package-ecosystem: "cargo"
-    directory: "/native/rhai_rustler"
+    directories:
+      - "/native/rhai_rustler"
+      - "/native/test_dylib_module"
     schedule:
-      interval: "daily"
-  - package-ecosystem: "cargo"
-    directory: "/native/test_dylib_module"
-    schedule:
-      interval: "daily"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      cargo:
+        patterns: ["*"]
