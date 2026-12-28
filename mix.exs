@@ -7,7 +7,7 @@ defmodule Rhai.MixProject do
     [
       app: :rhai_rustler,
       version: @version,
-      elixir: "~> 1.11",
+      elixir: "~> 1.16",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       description: description(),
