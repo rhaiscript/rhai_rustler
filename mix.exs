@@ -68,7 +68,7 @@ defmodule Rhai.MixProject do
   defp deps do
     [
       {:rustler, "~> 0.38.0"},
-      {:rustler_precompiled, "~> 0.8.0"},
+      {:rustler_precompiled, "~> 0.10.1"},
       {:ex_doc, ">= 0.0.0", only: :dev, runtime: false},
       {:credo, "~> 1.6", only: [:dev, :test], runtime: false},
       {:stream_data, "~> 1.0", only: [:dev, :test]},
