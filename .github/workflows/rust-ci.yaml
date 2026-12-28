@@ -5,9 +5,8 @@ on:
       - main
     paths:
       - "native/**"
+  # No path filter: this is a required check, and a filtered out workflow would block the PR forever.
   pull_request:
-    paths:
-      - "native/**"
   workflow_dispatch:
 
 jobs:

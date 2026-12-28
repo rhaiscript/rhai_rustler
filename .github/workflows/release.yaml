@@ -1,20 +1,55 @@
 name: Build precompiled NIFs
 
 on:
+  pull_request:
   push:
     branches:
       - main
     tags:
       - "*"
 
+# Superseded builds are cancelled, except for releases.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
+  # Pushes build every NIF version. PRs build a single one, and only if they can affect the build.
+  plan:
+    name: Plan NIF builds
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      nif: ${{ steps.plan.outputs.nif }}
+    steps:
+      - name: Select the NIF versions to build
+        id: plan
+        run: |
+          if [ -z "$PR_NUMBER" ]; then
+            nif='["2.17", "2.16", "2.15"]'
+          else
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+            if grep -qE '^(native/rhai_rustler/|\.github/workflows/release\.yaml$)' <<< "$files"; then
+              nif='["2.17"]'
+            else
+              nif='[]'
+            fi
+          fi
+          echo "nif=$nif" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
   build_release:
+    needs: plan
+    if: needs.plan.outputs.nif != '[]'
     name: NIF ${{ matrix.nif }} - ${{ matrix.job.target }} (${{ matrix.job.os }})
     runs-on: ${{ matrix.job.os }}
     strategy:
       fail-fast: false
       matrix:
-        nif: ["2.17", "2.16", "2.15"]
+        nif: ${{ fromJSON(needs.plan.outputs.nif) }}
         job:
           - { target: arm-unknown-linux-gnueabihf, os: ubuntu-22.04, use-cross: true }
           - { target: aarch64-unknown-linux-gnu, os: ubuntu-22.04, use-cross: true }
@@ -71,3 +106,18 @@ jobs:
           files: |
             ${{ steps.build-crate.outputs.file-path }}
         if: startsWith(github.ref, 'refs/tags/')
+
+  # Required by the branch protection of main. Skipped builds are fine, failed ones are not.
+  nifs_passed:
+    name: NIF builds passed
+    needs: [plan, build_release]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the build results
+        run: |
+          test "$PLAN" = "success"
+          test "$BUILD" = "success" || test "$BUILD" = "skipped"
+        env:
+          PLAN: ${{ needs.plan.result }}
+          BUILD: ${{ needs.build_release.result }}
