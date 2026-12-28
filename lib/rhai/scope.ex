@@ -1,7 +1,7 @@
 defmodule Rhai.Scope do
   @moduledoc """
   Type containing information about the current scope. Useful for keeping state between Engine evaluation runs.
-  Scope implements the [https://hexdocs.pm/elixir/1.12/Enumerable.html](Enumerable) protocol.
+  Scope implements the `Enumerable` protocol.
   """
 
   defstruct [
