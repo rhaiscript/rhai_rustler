@@ -1,5 +1,31 @@
 # Changelog
 
+## [v1.4.0](https://github.com/rhaiscript/rhai_rustler/tree/v1.4.0) (2026-12-31)
+
+[Full Changelog](https://github.com/rhaiscript/rhai_rustler/compare/v1.3.0...v1.4.0)
+
+**Upgrade notes:**
+
+- Elixir 1.16 or later is required.
+- v1.3.0 was not published to Hex. If you are upgrading from v1.2.0, see its upgrade notes below too.
+
+**Merged pull requests:**
+
+- ci: test Elixir 1.20 with OTP 28 [\#329](https://github.com/rhaiscript/rhai_rustler/pull/329) ([fabriziosestito](https://github.com/fabriziosestito))
+- docs: fix the Enumerable link in Rhai.Scope [\#328](https://github.com/rhaiscript/rhai_rustler/pull/328) ([fabriziosestito](https://github.com/fabriziosestito))
+- build: require Elixir 1.16 [\#327](https://github.com/rhaiscript/rhai_rustler/pull/327) ([fabriziosestito](https://github.com/fabriziosestito))
+- ci: automerge Dependabot PRs [\#326](https://github.com/rhaiscript/rhai_rustler/pull/326) ([fabriziosestito](https://github.com/fabriziosestito))
+- build\(deps-dev\): bump stream\_data from 1.2.0 to 1.4.0 [\#325](https://github.com/rhaiscript/rhai_rustler/pull/325) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): bump ex\_doc from 0.39.1 to 0.40.5 [\#324](https://github.com/rhaiscript/rhai_rustler/pull/324) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump rustler\_precompiled from 0.8.3 to 0.10.1 [\#323](https://github.com/rhaiscript/rhai_rustler/pull/323) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump actions/cache from 5 to 6 [\#322](https://github.com/rhaiscript/rhai_rustler/pull/322) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump thiserror from 2.0.21 to 2.0.24 in /native/rhai\_rustler [\#321](https://github.com/rhaiscript/rhai_rustler/pull/321) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps-dev\): bump dialyxir from 1.4.6 to 1.4.9 [\#320](https://github.com/rhaiscript/rhai_rustler/pull/320) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump philss/rustler-precompiled-action from 1.1.4 to 1.1.5 [\#319](https://github.com/rhaiscript/rhai_rustler/pull/319) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump actions/checkout from 6 to 7 [\#318](https://github.com/rhaiscript/rhai_rustler/pull/318) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump softprops/action-gh-release from 2.5.0 to 3.1.1 [\#317](https://github.com/rhaiscript/rhai_rustler/pull/317) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump actions/upload-artifact from 6 to 7 [\#316](https://github.com/rhaiscript/rhai_rustler/pull/316) ([dependabot[bot]](https://github.com/apps/dependabot))
+
 ## [v1.3.0](https://github.com/rhaiscript/rhai_rustler/tree/v1.3.0) (2026-12-25)
 
 [Full Changelog](https://github.com/rhaiscript/rhai_rustler/compare/v1.2.0...v1.3.0)
