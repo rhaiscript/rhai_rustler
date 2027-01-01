@@ -36,7 +36,7 @@ If any usage patterns become apparent, they will be included in the future.
 
 Please refer to [NIF bindings](guides/nif-bindings.md) to see the methods supported by the Elixir NIF.
 
-The Elixir NIF provides a way to extend Rhai with external native Rust modules, see: [Extending Rhai with external native Rust modules](#extending-rhai-with-external-native-rust-modules) and [rhai_dylib](https://github.com/rhaiscript/rhai-dylib) for more information.
+The Elixir NIF provides a way to extend Rhai with external native Rust modules, see: [Extending Rhai with external native Rust modules](#extending-rhai_rustler-with-external-native-rust-modules) and [rhai_dylib](https://github.com/rhaiscript/rhai-dylib) for more information.
 
 To check the supported types conversion, see [Type conversion table](#type-conversion-table).
 
